@@ -20,3 +20,20 @@ PASS  ssh_config_snippet has Host, HostName, Port 2222, User and IdentityFile
 PASS  no private key was committed to this repository
 
 1 check(s) failed, 14 passed
+
+
+
+
+<------------------------------------------------------------------------------------------------>
+
+sudo ./verify-teardown.sh
+PASS  user deploy is gone
+PASS  the lab SSH daemon is not running (port 2222 free)
+PASS  the private dashboard is stopped
+PASS  /etc/clippy-ssh is gone
+PASS  /var/lib/clippy-ssh is gone
+PASS  your ~/.ssh/config no longer has the clippy-staging block
+PASS  your known_hosts no longer lists [127.0.0.1]:2222
+FAIL  no tunnel to the lab dashboard is left open (port 8000)
+
+NOT CLEAN: 1 leftover(s). Finish the tear down steps and run this again.
